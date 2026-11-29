@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PORTAL HOMES | Open to Better Living. — Multi-Template Showcase</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Cormorant Garamond (Editorial Luxury) & Plus Jakarta Sans (Clean Modern UI) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        alabaster: '#F8F9FB',
+                        warmStone: '#F4EFE6',
+                        stoneSand: '#E8E0D4',
+                        navyBrand: '#042352',
+                        navyDeep: '#021533',
+                        navyMid: '#0A316B',
+                        amberBrand: '#F7941D',
+                        amberHover: '#D97B0B',
+                        slateMuted: '#475569'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .template-view {
+            animation: fadeInTemplate 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes fadeInTemplate {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Hide scrollbars cleanly for horizontal pill tabs on small screens */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    </style>
+</head>
+<body class="bg-warmStone text-navyBrand font-sans antialiased selection:bg-amberBrand selection:text-white overflow-x-hidden">
+
+    <!-- =====================================================================
+         FLOATING TOP TEMPLATE SWITCHER BAR (LIVE 3-DESIGN STUDIO)
+         ===================================================================== -->
+    <div id="template-switcher-bar" class="fixed top-0 left-0 right-0 z-50 bg-navyDeep/95 backdrop-blur-md text-white border-b border-white/15 shadow-xl">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 h-14 flex items-center justify-between gap-2">
+            <!-- Studio Label -->
+            <div class="flex items-center gap-2 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-amberBrand animate-pulse"></span>
+                <span class="text-[10px] sm:text-xs uppercase tracking-[0.18em] font-bold text-white/90 hidden sm:inline">PORTAL HOMES DESIGN STUDIO</span>
+                <span class="text-[10px] uppercase tracking-[0.15em] font-bold text-white/90 sm:hidden">TEMPLATES</span>
+            </div>
+
+            <!-- 3 Distinct Template Toggle Buttons -->
+            <div class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar py-1" role="tablist" aria-label="Website Layout Templates">
+                <button 
+                    type="button"
+                    data-template-btn="1"
+                    onclick="switchTemplate(1)"
+                    class="tpl-btn px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide transition-all whitespace-nowrap bg-amberBrand text-white shadow-sm"
+                >
+                    01 &bull; Architectural Editorial
+                </button>
+                <button 
+                    type="button"
+                    data-template-btn="2"
+                    onclick="switchTemplate(2)"
+                    class="tpl-btn px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide transition-all whitespace-nowrap bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+                >
+                    02 &bull; Midnight Executive Luxury
+                </button>
+                <button 
+                    type="button"
+                    data-template-btn="3"
+                    onclick="switchTemplate(3)"
+                    class="tpl-btn px-3 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide transition-all whitespace-nowrap bg-white/10 text-white/80 hover:bg-white/20 hover:text-white"
+                >
+                    03 &bull; Modern Geometric Catalog
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         ACTIVE TEMPLATE ROOT CONTAINER (DYNAMICALLY RENDERED & SWITCHED LIVE)
+         ===================================================================== -->
+    <div id="template-root" class="pt-14"></div>
+
+    <!-- =====================================================================
+         SHARED PROPERTY DETAILS MODAL POPUP (GALLERY SWITCHER + SPECS)
+         ===================================================================== -->
+    <div id="property-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 sm:p-6 bg-navyDeep/85 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="bg-alabaster text-navyBrand w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-3xl shadow-2xl border border-navyBrand/15 relative">
+            
+            <!-- Close Modal Button -->
+            <button id="close-modal-btn" aria-label="Close Property Modal" class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/95 backdrop-blur-md text-navyBrand hover:bg-amberBrand hover:text-white flex items-center justify-center transition-colors shadow-md">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <!-- Multi-Image Gallery Section -->
+            <div class="bg-warmStone p-4 sm:p-6">
+                <div class="relative aspect-[16/9] w-full overflow-hidden rounded-2xl bg-navyBrand/10">
+                    <img id="modal-main-img" src="" alt="Selected Property View" class="w-full h-full object-cover transition-all duration-300">
+                    <div class="absolute top-4 left-4 flex items-center gap-2">
+                        <span id="modal-status-badge" class="px-3.5 py-1.5 rounded-full bg-navyBrand text-white text-[10px] uppercase tracking-[0.16em] font-semibold"></span>
+                        <span id="modal-category-badge" class="px-3.5 py-1.5 rounded-full bg-white/95 text-navyBrand text-[10px] uppercase tracking-[0.16em] font-semibold"></span>
+                    </div>
+                </div>
+
+                <!-- Interactive Thumbnail Switcher -->
+                <div id="modal-thumbnails" class="grid grid-cols-3 gap-3 mt-3"></div>
+            </div>
+
+            <!-- Property Specifications & Details -->
+            <div class="p-6 sm:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-6 border-b border-navyBrand/10">
+                    <div>
+                        <p id="modal-location" class="text-xs uppercase tracking-[0.18em] text-amberBrand font-bold mb-1.5"></p>
+                        <h3 id="modal-title" class="font-serif text-3xl sm:text-4xl text-navyBrand font-normal"></h3>
+                    </div>
+                    <div class="sm:text-right">
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-slateMuted mb-1">Offering Tier</p>
+                        <p id="modal-price" class="font-serif text-2xl sm:text-3xl text-navyBrand font-semibold"></p>
+                    </div>
+                </div>
+
+                <!-- Key Specs Bar -->
+                <div class="grid grid-cols-3 gap-4 py-6 border-b border-navyBrand/10">
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-slateMuted mb-1">Configuration</p>
+                        <p id="modal-beds" class="text-base sm:text-lg font-semibold text-navyBrand"></p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-slateMuted mb-1">Bathrooms</p>
+                        <p id="modal-baths" class="text-base sm:text-lg font-semibold text-navyBrand"></p>
+                    </div>
+                    <div>
+                        <p class="text-[10px] uppercase tracking-[0.16em] text-slateMuted mb-1">Total Area</p>
+                        <p id="modal-sqft" class="text-base sm:text-lg font-semibold text-navyBrand"></p>
+                    </div>
+                </div>
+
+                <!-- Description & Architectural Highlights -->
+                <div class="py-6">
+                    <h4 class="text-xs uppercase tracking-[0.16em] text-navyBrand font-bold mb-3">Spaces &amp; Architectural Finishes</h4>
+                    <p id="modal-description" class="text-slateMuted text-sm sm:text-base leading-relaxed mb-4"></p>
+                    <div id="modal-highlights" class="flex flex-wrap gap-2 pt-2"></div>
+                </div>
+
+                <!-- Modal Footer Actions -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-end gap-3">
+                    <button id="modal-secondary-close" type="button" class="w-full sm:w-auto px-6 py-3.5 rounded-full border border-navyBrand/20 text-xs uppercase tracking-[0.15em] font-semibold text-navyBrand hover:bg-warmStone transition-colors">
+                        Back to Showcase
+                    </button>
+                    <button id="modal-inquire-btn" type="button" class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-navyBrand text-white text-xs uppercase tracking-[0.18em] font-bold hover:bg-amberBrand transition-colors flex items-center justify-center gap-2 shadow-md">
+                        <span>Enquire About This Property</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT ENGINE: 3 DISTINCT LAYOUT RENDERERS & INTERACTIVITY
+         ===================================================================== -->
+    <script>
+        /**
+         * Curated Portfolio of 6 Showcase Spaces for PORTAL HOMES
+         */
+        const properties = [
+            {
+                id: 1,
+                title: "The Emerald Courtyard Villa",
+                category: "Luxury Villas",
+                status: "Featured",
+                location: "Whitefield Enclave • Private Gated Community",
+                price: "₹6.85 Cr • Signature Villa",
+                beds: "4 BHK + Study",
+                baths: "5 Baths",
+                sqft: "4,650 Sq. Ft.",
+                description: "Designed around a sunlit double-height central courtyard, this luxury villa features thermal-break slimline aluminium sliding glass doors, sound-insulated double glazing, and warm bespoke teakwood interior paneling.",
+                highlights: ["Slimline Aluminium Glazing", "Bespoke Modular Kitchen", "Private Landscaped Deck"],
+                gallery: [
+                    "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1400&q=85"
+                ]
+            },
+            {
+                id: 2,
+                title: "Aurelia Sky Residence",
+                category: "Modern Residences",
+                status: "Ready to Move",
+                location: "Sadashivanagar • Parkside Avenue",
+                price: "₹4.40 Cr • Sky Residence",
+                beds: "3 BHK Luxury",
+                baths: "4 Baths",
+                sqft: "3,120 Sq. Ft.",
+                description: "An elevated corner residence bathed in natural morning light. Equipped with acoustic uPVC tilt-and-turn window systems for serene city living, Italian marble flooring, and custom-crafted wardrobe suites.",
+                highlights: ["Acoustic uPVC Windows", "Custom Interior Lighting", "Panoramic Balcony"],
+                gallery: [
+                    "https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1400&q=85"
+                ]
+            },
+            {
+                id: 3,
+                title: "Solstice Glass Pavilion",
+                category: "Architectural Homes",
+                status: "New Listing",
+                location: "Devanahalli Hills • Golf & Orchard Estate",
+                price: "₹8.20 Cr • Estate Residence",
+                beds: "5 BHK Villa",
+                baths: "6 Baths",
+                sqft: "5,800 Sq. Ft.",
+                description: "A sculptural contemporary residence harmonizing exposed travertine stone with expansive floor-to-ceiling anodized aluminium facades. Includes turnkey minimalist interiors, a double-height lounge, and serene pool deck.",
+                highlights: ["Floor-to-Ceiling Aluminium Doors", "Turnkey Interior Design", "Infinity Lap Pool"],
+                gallery: [
+                    "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1400&q=85"
+                ]
+            },
+            {
+                id: 4,
+                title: "The Verandah House",
+                category: "Luxury Villas",
+                status: "Featured",
+                location: "Sarjapur – Prestige Greens",
+                price: "₹5.15 Cr • Garden Villa",
+                beds: "4 BHK Villa",
+                baths: "4.5 Baths",
+                sqft: "3,950 Sq. Ft.",
+                description: "Crafted for effortless indoor-outdoor flow, featuring multi-track weather-sealed aluminium French doors that open the living pavilion directly onto a private herb garden and shaded outdoor dining verandah.",
+                highlights: ["Multi-Track Aluminium Doors", "Warm Veneer Interiors", "Private Garden Lawn"],
+                gallery: [
+                    "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600573472591-ee6b68d14c68?auto=format&fit=crop&w=1400&q=85"
+                ]
+            },
+            {
+                id: 5,
+                title: "Crestline Penthouse Suite",
+                category: "Modern Residences",
+                status: "New Listing",
+                location: "Indiranagar • 100 Feet Road Enclave",
+                price: "₹5.90 Cr • Duplex Penthouse",
+                beds: "4 BHK Duplex",
+                baths: "5 Baths",
+                sqft: "4,100 Sq. Ft.",
+                description: "A tranquil urban sanctuary high above the tree canopy. Combines hurricane-rated soundproof uPVC glazing, curated fluted-wood wall treatments, and a private landscaped sky terrace.",
+                highlights: ["Soundproof uPVC Fenestration", "Fluted Wood & Stone Interiors", "Private Terrace Lounge"],
+                gallery: [
+                    "https://images.unsplash.com/photo-1600607688969-a5bfcd646154?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=1400&q=85"
+                ]
+            },
+            {
+                id: 6,
+                title: "Timber & Stone Sanctuary",
+                category: "Architectural Homes",
+                status: "Ready to Move",
+                location: "Nandi Foothills • Boutique Valley",
+                price: "₹7.40 Cr • Bespoke Residence",
+                beds: "4 BHK + Studio",
+                baths: "5 Baths",
+                sqft: "5,250 Sq. Ft.",
+                description: "Nestled against scenic hill views, this architectural home pairs natural granite masonry with bronze-anodized aluminium casement windows and warm, minimalist bespoke cabinetry throughout.",
+                highlights: ["Bronze Aluminium Casements", "Bespoke Study & Studio", "Panoramic Valley Deck"],
+                gallery: [
+                    "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=1400&q=85",
+                    "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=1400&q=85"
+                ]
+            }
+        ];
+
+        /**
+         * Custom Vector SVG Logo of 'portalhomes'
+         * Features:
+         * - Deep navy blue (#042352) left wall & curved lintel
+         * - Open navy door with warm amber-gold (#F7941D) inner frame & handle
+         * - Amber-gold pitched roofline & floor triangle
+         * - 4-pane navy window
+         * - Lowercase 'portalhomes' wordmark & '— OPEN TO BETTER LIVING —' tagline
+         */
+        function getPortalHomesLogo(size = 'md', boxed = false) {
+            const dim = size === 'sm' ? 'w-10 h-10' : 'w-12 h-12';
+            const titleSize = size === 'sm' ? 'text-xl' : 'text-2xl sm:text-[26px]';
+            const wrapperClass = boxed
+                ? 'inline-flex items-center gap-3.5 bg-white px-4 py-3 rounded-2xl shadow-md border border-navyBrand/10'
+                : 'inline-flex items-center gap-3.5';
+
+            return `
+                <div class="${wrapperClass}">
+                    <div class="${dim} shrink-0 flex items-center justify-center">
+                        <svg viewBox="0 0 120 120" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <!-- Left Navy Wall & Curved Roof Lintel -->
+                            <path d="M22 104V14H56C65 14 72 17 78 22L70 30C66 26.5 61 24.5 55 24.5H33V104H22Z" fill="#042352"/>
+                            <!-- Amber-Gold Pitched Roofline, Right Wall & Bottom Threshold -->
+                            <path d="M81 24.5L106 47V106L62 96V91.5H95.5V51.5L73.5 32L81 24.5Z" fill="#F7941D"/>
+                            <!-- Warm Light-Ray Floor Triangle Under Open Door -->
+                            <polygon points="41,105 58,98 76,105" fill="#F7941D"/>
+                            <!-- Amber-Gold Inner Door Frame Edge -->
+                            <polygon points="36,28 39,27 39,105 36,104" fill="#F7941D"/>
+                            <!-- Open Deep Navy Door Leaf -->
+                            <polygon points="39,27 61,39 61,96 39,105" fill="#042352"/>
+                            <!-- Amber-Gold Door Handle & Escutcheon -->
+                            <rect x="56.5" y="62.5" width="3" height="11" rx="1.5" fill="#F7941D"/>
+                            <rect x="51.5" y="66.5" width="8.5" height="3" rx="1.5" fill="#F7941D"/>
+                            <!-- 4-Pane Navy Blue Window -->
+                            <rect x="69" y="59" width="7.5" height="7.5" fill="#042352"/>
+                            <rect x="78.5" y="59" width="7.5" height="7.5" fill="#042352"/>
+                            <rect x="69" y="68.5" width="7.5" height="7.5" fill="#042352"/>
+                            <rect x="78.5" y="68.5" width="7.5" height="7.5" fill="#042352"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col text-left">
+                        <span class="font-sans ${titleSize} font-bold tracking-tight text-[#042352] leading-none lowercase">portalhomes</span>
+                        <div class="flex items-center gap-1.5 mt-1.5">
+                            <span class="w-3 h-[1.5px] bg-[#042352]"></span>
+                            <span class="text-[8.5px] sm:text-[9px] uppercase tracking-[0.16em] text-[#042352] font-bold whitespace-nowrap">OPEN TO BETTER LIVING</span>
+                            <span class="w-3 h-[1.5px] bg-[#042352]"></span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // State Management
+        let currentTemplate = 1;
+        let currentCategory = 'All Spaces';
+        let activeProperty = null;
+
+        const templateRoot = document.getElementById('template-root');
+        const modal = document.getElementById('property-modal');
+        const closeModalBtn = document.getElementById('close-modal-btn');
+        const modalSecondaryClose = document.getElementById('modal-secondary-close');
+        const modalInquireBtn = document.getElementById('modal-inquire-btn');
+
+        /**
+         * Shared Social Links HTML Snippet
+         */
+        function getSocialLinksHTML(darkTheme = false) {
+            const btnClass = darkTheme
+                ? 'bg-white/10 hover:bg-amberBrand text-white border-white/15'
+                : 'bg-navyBrand/5 hover:bg-amberBrand text-navyBrand hover:text-white border-navyBrand/15';
+            return `
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="https://www.instagram.com/portalhomes/" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border text-xs font-semibold tracking-wide transition-all ${btnClass}">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                        </svg>
+                        <span>Instagram</span>
+                    </a>
+                    <a href="https://www.facebook.com/portalhomes" target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-full border text-xs font-semibold tracking-wide transition-all ${btnClass}">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                        </svg>
+                        <span>Facebook</span>
+                    </a>
+                </div>
+            `;
+        }
+
+        /**
+         * Shared Enquiry Form HTML Snippet tailored per template theme
+         */
+        function getEnquiryFormHTML(theme = 'light') {
+            const inputStyle = theme === 'dark'
+                ? 'bg-navyDeep/90 border-white/20 text-white placeholder-white/40'
+                : 'bg-white border-navyBrand/15 text-navyBrand placeholder-slateMuted/60';
+            const labelStyle = theme === 'dark' ? 'text-white/80' : 'text-navyBrand/80';
+
+            return `
+                <form id="portal-inquiry-form" onsubmit="handleEnquirySubmit(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="inq-name" class="block text-[11px] uppercase tracking-[0.15em] font-semibold ${labelStyle} mb-1.5">Full Name *</label>
+                            <input type="text" id="inq-name" required placeholder="Your full name"
+                                class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-amberBrand transition-colors ${inputStyle}">
+                        </div>
+                        <div>
+                            <label for="inq-contact" class="block text-[11px] uppercase tracking-[0.15em] font-semibold ${labelStyle} mb-1.5">Phone or Email *</label>
+                            <input type="text" id="inq-contact" required placeholder="+91 98765 43210 / name@email.com"
+                                class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-amberBrand transition-colors ${inputStyle}">
+                        </div>
+                    </div>
+                    <div>
+                        <label for="inq-interest" class="block text-[11px] uppercase tracking-[0.15em] font-semibold ${labelStyle} mb-1.5">Area of Interest</label>
+                        <select id="inq-interest"
+                            class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-amberBrand transition-colors ${inputStyle}">
+                            <option value="Trusted Real Estate Services">Trusted Real Estate Services</option>
+                            <option value="Premium uPVC & Aluminium Windows & Doors">Premium uPVC &amp; Aluminium Windows &amp; Doors</option>
+                            <option value="Stylish Interior Solutions">Stylish Interior Solutions</option>
+                            <option value="Complete Turnkey Home Solutions">Complete Turnkey Home Solutions</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="inq-message" class="block text-[11px] uppercase tracking-[0.15em] font-semibold ${labelStyle} mb-1.5">Message / Project Requirements</label>
+                        <textarea id="inq-message" rows="3" placeholder="Tell us about your property, window specifications, or interior space..."
+                            class="w-full px-4 py-3 rounded-xl border text-sm focus:outline-none focus:border-amberBrand transition-colors ${inputStyle}"></textarea>
+                    </div>
+                    <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <button type="submit" class="px-8 py-3.5 rounded-full bg-amberBrand text-white text-xs uppercase tracking-[0.18em] font-bold hover:bg-amberHover transition-colors shadow-md">
+                            Send Enquiry
+                        </button>
+                        <span id="form-feedback" class="text-xs text-amberBrand font-semibold hidden"></span>
+                    </div>
+                </form>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * TEMPLATE 1: ARCHITECTURAL EDITORIAL & SPLIT-HERO (WARM STONE & NAVY)
+         * =====================================================================
+         */
+        function renderTemplate1(filteredProps) {
+            const categories = ['All Spaces', 'Luxury Villas', 'Modern Residences', 'Architectural Homes'];
+            return `
+                <div class="template-view bg-warmStone text-navyBrand">
+                    <!-- Editorial Header -->
+                    <header class="sticky top-14 z-30 bg-warmStone/95 backdrop-blur-md border-b border-navyBrand/10">
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10 py-3.5 flex items-center justify-between">
+                            <a href="#tpl1-hero" aria-label="PORTAL HOMES Home">${getPortalHomesLogo('md', false)}</a>
+                            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.16em] font-bold text-navyBrand/75">
+                                <a href="#tpl1-properties" class="hover:text-amberBrand transition-colors">Properties</a>
+                                <a href="#tpl1-solutions" class="hover:text-amberBrand transition-colors">Three Pillars</a>
+                                <a href="#tpl1-ethos" class="hover:text-amberBrand transition-colors">Philosophy</a>
+                                <a href="#contact" class="hover:text-amberBrand transition-colors">Contact</a>
+                            </nav>
+                            <a href="#contact" class="px-5 py-2.5 rounded-full bg-navyBrand text-white text-xs uppercase tracking-[0.15em] font-bold hover:bg-amberBrand transition-colors">
+                                Enquire
+                            </a>
+                        </div>
+                    </header>
+
+                    <!-- Split-Hero Editorial Banner -->
+                    <section id="tpl1-hero" class="max-w-7xl mx-auto px-6 sm:px-10 py-12 lg:py-20">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                            <!-- Left Editorial Typography -->
+                            <div class="lg:col-span-6 space-y-6">
+                                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-navyBrand/8 border border-navyBrand/15">
+                                    <span class="w-2 h-2 rounded-full bg-amberBrand"></span>
+                                    <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-navyBrand">Architectural Living Journal</span>
+                                </div>
+                                <h1 class="font-serif text-5xl sm:text-6xl lg:text-7xl text-navyBrand font-normal leading-[1.04] tracking-tight">
+                                    Open to <span class="italic text-amberBrand">Better</span> Living.
+                                </h1>
+                                <p class="text-slateMuted text-base sm:text-lg leading-relaxed max-w-xl">
+                                    Welcome to <strong class="text-navyBrand font-semibold">PORTAL HOMES</strong>. Discover a curated world of signature properties, precision uPVC &amp; aluminium windows and doors, and bespoke interior solutions crafted for timeless lifestyles.
+                                </p>
+                                <div class="flex flex-wrap items-center gap-4 pt-2">
+                                    <a href="#tpl1-properties" class="px-7 py-4 rounded-full bg-navyBrand text-white text-xs uppercase tracking-[0.18em] font-bold hover:bg-amberBrand transition-colors inline-flex items-center gap-2.5 shadow-md">
+                                        <span>Explore Collection</span>
+                                        <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="#tpl1-solutions" class="px-7 py-4 rounded-full border border-navyBrand/25 text-navyBrand text-xs uppercase tracking-[0.18em] font-bold hover:bg-navyBrand hover:text-white transition-colors">
+                                        Our Three Pillars
+                                    </a>
+                                </div>
+                                <!-- Editorial Metrics Strip -->
+                                <div class="grid grid-cols-3 gap-6 pt-8 border-t border-navyBrand/15">
+                                    <div>
+                                        <p class="font-serif text-3xl font-semibold text-navyBrand">01</p>
+                                        <p class="text-xs text-slateMuted mt-1">Trusted Real Estate</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-serif text-3xl font-semibold text-navyBrand">02</p>
+                                        <p class="text-xs text-slateMuted mt-1">uPVC &amp; Aluminium</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-serif text-3xl font-semibold text-navyBrand">03</p>
+                                        <p class="text-xs text-slateMuted mt-1">Stylish Interiors</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Right Asymmetric Architectural Frame -->
+                            <div class="lg:col-span-6 relative">
+                                <div class="aspect-[4/5] sm:aspect-[16/11] lg:aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl border-4 border-white">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=85"
+                                        onerror="this.src='https://placehold.co/1000x1200/042352/FFFFFF?text=PORTAL+HOMES'"
+                                        alt="Architectural courtyard residence with warm evening glow"
+                                        class="w-full h-full object-cover"
+                                    />
+                                </div>
+                                <!-- Floating Editorial Caption Card -->
+                                <div class="hidden sm:block absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-navyBrand/10 max-w-xs">
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-amberBrand font-bold mb-1">Signature Craft</p>
+                                    <p class="font-serif text-xl text-navyBrand leading-snug">Framing natural light with architectural precision.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Editorial Asymmetric Property Showcase -->
+                    <section id="tpl1-properties" class="py-20 sm:py-28 bg-alabaster border-y border-navyBrand/10 scroll-mt-24">
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+                            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                                <div>
+                                    <p class="text-xs uppercase tracking-[0.22em] text-amberBrand font-bold mb-2">Curated Portfolio</p>
+                                    <h2 class="font-serif text-4xl sm:text-5xl text-navyBrand font-normal">Featured Residences</h2>
+                                </div>
+                                <!-- Category Filter Pills -->
+                                <div class="flex flex-wrap gap-2">
+                                    ${categories.map(cat => `
+                                        <button type="button" onclick="setCategory('${cat}')"
+                                            class="px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all ${currentCategory === cat ? 'bg-navyBrand text-white shadow-sm' : 'bg-warmStone text-navyBrand/75 hover:text-navyBrand'}">
+                                            ${cat}
+                                        </button>
+                                    `).join('')}
+                                </div>
+                            </div>
+
+                            <!-- Editorial Property Grid (First item spans 2 cols on desktop for magazine rhythm) -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                                ${filteredProps.map((prop, index) => `
+                                    <article class="${index === 0 ? 'lg:col-span-2' : ''} group bg-white rounded-3xl overflow-hidden border border-navyBrand/10 shadow-sm hover:shadow-xl transition-all duration-500 flex flex-col">
+                                        <div class="relative ${index === 0 ? 'aspect-[16/9]' : 'aspect-[4/3]'} overflow-hidden bg-warmStone cursor-pointer" onclick="openPropertyModal(${prop.id})">
+                                            <img src="${prop.gallery[0]}"
+                                                 onerror="this.src='https://placehold.co/900x600/F4EFE6/042352?text=${encodeURIComponent(prop.title)}'"
+                                                 alt="${prop.title}"
+                                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                            <div class="absolute top-4 left-4 flex gap-2">
+                                                <span class="px-3.5 py-1 rounded-full bg-navyBrand text-white text-[10px] uppercase tracking-[0.16em] font-bold">${prop.status}</span>
+                                                <span class="px-3.5 py-1 rounded-full bg-white/95 text-navyBrand text-[10px] uppercase tracking-[0.16em] font-bold">${prop.category}</span>
+                                            </div>
+                                        </div>
+                                        <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+                                            <div>
+                                                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                                                    <p class="text-[11px] uppercase tracking-[0.16em] text-amberBrand font-bold">${prop.location}</p>
+                                                    <span class="font-serif text-xl font-semibold text-navyBrand">${prop.price}</span>
+                                                </div>
+                                                <h3 class="font-serif text-2xl sm:text-3xl text-navyBrand mb-3 cursor-pointer hover:text-amberBrand transition-colors" onclick="openPropertyModal(${prop.id})">
+                                                    ${prop.title}
+                                                </h3>
+                                                <p class="text-slateMuted text-sm line-clamp-2 mb-5">${prop.description}</p>
+                                            </div>
+                                            <div class="pt-4 border-t border-navyBrand/10 flex items-center justify-between">
+                                                <div class="flex items-center gap-4 text-xs text-slateMuted font-medium">
+                                                    <span>${prop.beds}</span>
+                                                    <span>&bull;</span>
+                                                    <span>${prop.sqft}</span>
+                                                </div>
+                                                <button type="button" onclick="openPropertyModal(${prop.id})" class="inline-flex items-center gap-1.5 text-xs uppercase tracking-[0.16em] font-bold text-navyBrand hover:text-amberBrand transition-colors">
+                                                    <span>Inspect Space</span>
+                                                    <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </article>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Three Core Pillars Section (Editorial Alternating Layout) -->
+                    <section id="tpl1-solutions" class="py-20 sm:py-28 max-w-7xl mx-auto px-6 sm:px-10 scroll-mt-24">
+                        <div class="max-w-2xl mb-14">
+                            <p class="text-xs uppercase tracking-[0.22em] text-amberBrand font-bold mb-2">Integrated Expertise</p>
+                            <h2 class="font-serif text-4xl sm:text-5xl text-navyBrand font-normal">Three Pillars of Better Living</h2>
+                        </div>
+
+                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                            <!-- Pillar 1 -->
+                            <div class="bg-white p-8 rounded-3xl border border-navyBrand/10 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-2xl bg-warmStone text-navyBrand flex items-center justify-center mb-6 border border-navyBrand/10">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-amberBrand font-bold mb-1">01 &bull; Advisory</p>
+                                    <h3 class="font-serif text-3xl text-navyBrand mb-3">Trusted Real Estate Services</h3>
+                                    <p class="text-slateMuted text-sm leading-relaxed mb-6">
+                                        Curated villas, sky residences, and architectural estates vetted for enduring lifestyle value and transparent ownership.
+                                    </p>
+                                </div>
+                                <a href="#tpl1-properties" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-bold text-navyBrand hover:text-amberBrand transition-colors">
+                                    <span>View Properties</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+
+                            <!-- Pillar 2 -->
+                            <div class="bg-white p-8 rounded-3xl border border-navyBrand/10 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-2xl bg-warmStone text-navyBrand flex items-center justify-center mb-6 border border-navyBrand/10">
+                                        <i data-lucide="app-window" class="w-6 h-6"></i>
+                                    </div>
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-amberBrand font-bold mb-1">02 &bull; Fenestration</p>
+                                    <h3 class="font-serif text-3xl text-navyBrand mb-3">Premium uPVC &amp; Aluminium Windows &amp; Doors</h3>
+                                    <p class="text-slateMuted text-sm leading-relaxed mb-6">
+                                        Precision-engineered slimline aluminium sliders and acoustic uPVC systems offering superior thermal insulation and weather protection.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="selectSolutionInquiry('Premium uPVC & Aluminium Windows & Doors')" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-bold text-navyBrand hover:text-amberBrand transition-colors">
+                                    <span>Request Specifications</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Pillar 3 -->
+                            <div class="bg-white p-8 rounded-3xl border border-navyBrand/10 shadow-sm flex flex-col justify-between">
+                                <div>
+                                    <div class="w-12 h-12 rounded-2xl bg-warmStone text-navyBrand flex items-center justify-center mb-6 border border-navyBrand/10">
+                                        <i data-lucide="sofa" class="w-6 h-6"></i>
+                                    </div>
+                                    <p class="text-[10px] uppercase tracking-[0.2em] text-amberBrand font-bold mb-1">03 &bull; Bespoke Spaces</p>
+                                    <h3 class="font-serif text-3xl text-navyBrand mb-3">Stylish Interior Solutions</h3>
+                                    <p class="text-slateMuted text-sm leading-relaxed mb-6">
+                                        Tailored modular kitchens, warm architectural lighting, and custom woodcraft designed to turn every home into a sanctuary.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="selectSolutionInquiry('Stylish Interior Solutions')" class="inline-flex items-center gap-2 text-xs uppercase tracking-[0.16em] font-bold text-navyBrand hover:text-amberBrand transition-colors">
+                                    <span>Book Design Consultation</span>
+                                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Editorial Brand Philosophy & Contact Footer -->
+                    <footer id="contact" class="bg-navyBrand text-white pt-20 pb-12 border-t-4 border-amberBrand scroll-mt-20">
+                        <div id="tpl1-ethos" class="max-w-7xl mx-auto px-6 sm:px-10">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/15">
+                                <div class="lg:col-span-5 space-y-6">
+                                    ${getPortalHomesLogo('md', true)}
+                                    <blockquote class="font-serif text-3xl text-white leading-snug pt-2">
+                                        &ldquo;We believe in quality, elegance and building better spaces for a better lifestyle.&rdquo;
+                                    </blockquote>
+                                    <p class="text-white/75 text-sm leading-relaxed">
+                                        Thank you for choosing PORTAL HOMES. Connect with our specialists or follow our latest projects on social media.
+                                    </p>
+                                    ${getSocialLinksHTML(true)}
+                                </div>
+                                <div class="lg:col-span-7 bg-white/5 p-8 rounded-3xl border border-white/15">
+                                    <h3 class="font-serif text-3xl text-white mb-2">Connect With PORTAL HOMES</h3>
+                                    <p class="text-white/70 text-sm mb-6">Share your real estate, window &amp; door, or interior design requirements.</p>
+                                    ${getEnquiryFormHTML('dark')}
+                                </div>
+                            </div>
+                            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/70">
+                                <p class="font-semibold text-white">PORTAL HOMES – Open to Better Living.</p>
+                                <p>&copy; 2026 PORTAL HOMES. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * TEMPLATE 2: DARK EXECUTIVE LUXURY & GLASSMORPHISM (MIDNIGHT NAVY & GOLD)
+         * =====================================================================
+         */
+        function renderTemplate2(filteredProps) {
+            const categories = ['All Spaces', 'Luxury Villas', 'Modern Residences', 'Architectural Homes'];
+            return `
+                <div class="template-view bg-navyDeep text-white">
+                    <!-- Glassmorphic Dark Header -->
+                    <header class="sticky top-14 z-30 bg-navyDeep/85 backdrop-blur-xl border-b border-white/10">
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10 py-3.5 flex items-center justify-between">
+                            <a href="#tpl2-hero" aria-label="PORTAL HOMES Home">${getPortalHomesLogo('sm', true)}</a>
+                            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.18em] font-semibold text-white/75">
+                                <a href="#tpl2-properties" class="hover:text-amberBrand transition-colors">Private Portfolio</a>
+                                <a href="#tpl2-solutions" class="hover:text-amberBrand transition-colors">Signature Solutions</a>
+                                <a href="#tpl2-ethos" class="hover:text-amberBrand transition-colors">Ethos</a>
+                                <a href="#contact" class="hover:text-amberBrand transition-colors">Concierge</a>
+                            </nav>
+                            <a href="#contact" class="px-5 py-2.5 rounded-full bg-amberBrand text-white text-xs uppercase tracking-[0.16em] font-bold hover:bg-amberHover transition-colors shadow-lg shadow-amberBrand/20">
+                                Private Consultation
+                            </a>
+                        </div>
+                    </header>
+
+                    <!-- Full-Bleed Midnight Luxury Hero -->
+                    <section id="tpl2-hero" class="relative min-h-[84vh] flex items-center overflow-hidden">
+                        <img 
+                            src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2000&q=85"
+                            onerror="this.src='https://placehold.co/1920x1080/021533/F7941D?text=PORTAL+HOMES+Luxury'"
+                            alt="Twilight luxury villa illuminated in gold and deep navy"
+                            class="absolute inset-0 w-full h-full object-cover scale-105 opacity-45"
+                        />
+                        <div class="absolute inset-0 bg-gradient-to-r from-navyDeep via-navyDeep/85 to-navyBrand/40"></div>
+                        <!-- Decorative Amber Glow -->
+                        <div class="absolute -bottom-32 -left-32 w-96 h-96 rounded-full bg-amberBrand/15 blur-3xl pointer-events-none"></div>
+
+                        <div class="relative z-10 max-w-7xl mx-auto px-6 sm:px-10 py-20 w-full">
+                            <div class="max-w-3xl">
+                                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-amberBrand/40 mb-6">
+                                    <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amberBrand"></i>
+                                    <span class="text-[11px] uppercase tracking-[0.22em] text-amberBrand font-bold">Executive Living &amp; Architectural Precision</span>
+                                </div>
+                                <h1 class="font-serif text-5xl sm:text-7xl text-white font-normal leading-[1.05] mb-6">
+                                    Open to Better Living.
+                                </h1>
+                                <p class="text-white/80 text-base sm:text-lg font-light leading-relaxed max-w-2xl mb-10">
+                                    PORTAL HOMES curates ultra-refined real estate, architectural uPVC &amp; aluminium fenestration systems, and bespoke interior sanctuaries defined by enduring elegance.
+                                </p>
+                                <div class="flex flex-wrap items-center gap-4">
+                                    <a href="#tpl2-properties" class="px-8 py-4 rounded-full bg-amberBrand text-white text-xs uppercase tracking-[0.18em] font-bold hover:bg-amberHover transition-all shadow-lg shadow-amberBrand/25 inline-flex items-center gap-2.5">
+                                        <span>Enter Portfolio</span>
+                                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                                    </a>
+                                    <a href="#tpl2-solutions" class="px-8 py-4 rounded-full bg-white/10 backdrop-blur-md border border-white/25 text-white text-xs uppercase tracking-[0.18em] font-semibold hover:bg-white/20 transition-all">
+                                        Explore Solutions
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Glassmorphic Property Spotlight Grid -->
+                    <section id="tpl2-properties" class="py-24 max-w-7xl mx-auto px-6 sm:px-10 scroll-mt-24">
+                        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 pb-6 border-b border-white/10">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.24em] text-amberBrand font-bold mb-2">Signature Collection</p>
+                                <h2 class="font-serif text-4xl sm:text-5xl text-white font-normal">Curated Luxury Spaces</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${categories.map(cat => `
+                                    <button type="button" onclick="setCategory('${cat}')"
+                                        class="px-4 py-2 rounded-full text-xs uppercase tracking-[0.14em] font-semibold transition-all ${currentCategory === cat ? 'bg-amberBrand text-white shadow-md' : 'bg-white/10 text-white/75 hover:bg-white/20 hover:text-white'}">
+                                        ${cat}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                            ${filteredProps.map(prop => `
+                                <article class="group bg-white/[0.05] backdrop-blur-md rounded-3xl overflow-hidden border border-white/10 hover:border-amberBrand/50 transition-all duration-500 flex flex-col shadow-xl">
+                                    <div class="relative aspect-[4/3] overflow-hidden bg-navyBrand cursor-pointer" onclick="openPropertyModal(${prop.id})">
+                                        <img src="${prop.gallery[0]}"
+                                             onerror="this.src='https://placehold.co/800x600/042352/F7941D?text=${encodeURIComponent(prop.title)}'"
+                                             alt="${prop.title}"
+                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+                                        <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/80 via-transparent to-transparent"></div>
+                                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberBrand text-white text-[10px] uppercase tracking-[0.16em] font-bold">
+                                            ${prop.status}
+                                        </span>
+                                        <span class="absolute bottom-4 left-4 font-serif text-xl text-white font-medium">
+                                            ${prop.price}
+                                        </span>
+                                    </div>
+                                    <div class="p-6 sm:p-7 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <p class="text-[11px] uppercase tracking-[0.16em] text-amberBrand font-semibold mb-1.5">${prop.location}</p>
+                                            <h3 class="font-serif text-2xl text-white mb-4 cursor-pointer group-hover:text-amberBrand transition-colors" onclick="openPropertyModal(${prop.id})">
+                                                ${prop.title}
+                                            </h3>
+                                        </div>
+                                        <div>
+                                            <div class="flex items-center justify-between text-xs text-white/70 py-3.5 border-y border-white/10 mb-5">
+                                                <span>${prop.beds}</span>
+                                                <span>${prop.baths}</span>
+                                                <span>${prop.sqft}</span>
+                                            </div>
+                                            <button type="button" onclick="openPropertyModal(${prop.id})"
+                                                class="w-full py-3 rounded-full bg-white/10 hover:bg-amberBrand text-white text-xs uppercase tracking-[0.16em] font-bold transition-colors flex items-center justify-center gap-2">
+                                                <span>View Details</span>
+                                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Glassmorphic Three Pillars Section -->
+                    <section id="tpl2-solutions" class="py-24 bg-navyBrand/50 border-y border-white/10 scroll-mt-24">
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10">
+                            <div class="text-center max-w-2xl mx-auto mb-16">
+                                <p class="text-xs uppercase tracking-[0.24em] text-amberBrand font-bold mb-3">Holistic Architectural Mastery</p>
+                                <h2 class="font-serif text-4xl sm:text-5xl text-white font-normal">Three Signature Pillars</h2>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                <div class="p-8 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/15 hover:border-amberBrand/50 transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-amberBrand/20 text-amberBrand flex items-center justify-center mb-6">
+                                        <i data-lucide="building-2" class="w-6 h-6"></i>
+                                    </div>
+                                    <h3 class="font-serif text-2xl sm:text-3xl text-white mb-3">Trusted Real Estate Services</h3>
+                                    <p class="text-white/75 text-sm leading-relaxed mb-6">
+                                        Bespoke residential brokerage and prime estate acquisitions guided by transparency, market intelligence, and enduring value.
+                                    </p>
+                                    <a href="#tpl2-properties" class="text-xs uppercase tracking-[0.16em] font-bold text-amberBrand hover:underline">Explore Portfolio &rarr;</a>
+                                </div>
+
+                                <div class="p-8 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/15 hover:border-amberBrand/50 transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-amberBrand/20 text-amberBrand flex items-center justify-center mb-6">
+                                        <i data-lucide="app-window" class="w-6 h-6"></i>
+                                    </div>
+                                    <h3 class="font-serif text-2xl sm:text-3xl text-white mb-3">Premium uPVC &amp; Aluminium Windows &amp; Doors</h3>
+                                    <p class="text-white/75 text-sm leading-relaxed mb-6">
+                                        Acoustic-grade, thermal-insulated uPVC and slimline aluminium glazing systems engineered to frame expansive architectural views.
+                                    </p>
+                                    <button type="button" onclick="selectSolutionInquiry('Premium uPVC & Aluminium Windows & Doors')" class="text-xs uppercase tracking-[0.16em] font-bold text-amberBrand hover:underline">Request Specs &rarr;</button>
+                                </div>
+
+                                <div class="p-8 rounded-3xl bg-white/[0.06] backdrop-blur-md border border-white/15 hover:border-amberBrand/50 transition-all">
+                                    <div class="w-12 h-12 rounded-2xl bg-amberBrand/20 text-amberBrand flex items-center justify-center mb-6">
+                                        <i data-lucide="sofa" class="w-6 h-6"></i>
+                                    </div>
+                                    <h3 class="font-serif text-2xl sm:text-3xl text-white mb-3">Stylish Interior Solutions</h3>
+                                    <p class="text-white/75 text-sm leading-relaxed mb-6">
+                                        Turnkey interior architecture, bespoke cabinetry, and tactile material palettes tailored for refined modern living.
+                                    </p>
+                                    <button type="button" onclick="selectSolutionInquiry('Stylish Interior Solutions')" class="text-xs uppercase tracking-[0.16em] font-bold text-amberBrand hover:underline">Consult Designer &rarr;</button>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Dark Executive Footer & Ethos -->
+                    <footer id="contact" class="py-20 bg-navyDeep scroll-mt-20">
+                        <div id="tpl2-ethos" class="max-w-7xl mx-auto px-6 sm:px-10">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-white/15">
+                                <div class="lg:col-span-5 space-y-6">
+                                    ${getPortalHomesLogo('md', true)}
+                                    <blockquote class="font-serif text-3xl text-white leading-snug pt-2">
+                                        &ldquo;We believe in quality, elegance and building better spaces for a better lifestyle.&rdquo;
+                                    </blockquote>
+                                    <p class="text-white/70 text-sm leading-relaxed">
+                                        Thank you for choosing PORTAL HOMES. We’re delighted to be part of your journey!
+                                    </p>
+                                    ${getSocialLinksHTML(true)}
+                                </div>
+                                <div class="lg:col-span-7 bg-white/[0.05] backdrop-blur-md p-8 rounded-3xl border border-white/15">
+                                    <h3 class="font-serif text-3xl text-white mb-2">Private Concierge Enquiry</h3>
+                                    <p class="text-white/70 text-sm mb-6">Connect directly with our team for real estate, uPVC &amp; aluminium systems, or interior projects.</p>
+                                    ${getEnquiryFormHTML('dark')}
+                                </div>
+                            </div>
+                            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/60">
+                                <p class="font-semibold text-white">PORTAL HOMES – Open to Better Living.</p>
+                                <p>&copy; 2026 PORTAL HOMES. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            `;
+        }
+
+        /**
+         * =====================================================================
+         * TEMPLATE 3: MODERN INTERACTIVE CATALOG & CLEAN GEOMETRIC SHOWCASE
+         * =====================================================================
+         */
+        function renderTemplate3(filteredProps) {
+            const categories = ['All Spaces', 'Luxury Villas', 'Modern Residences', 'Architectural Homes'];
+            return `
+                <div class="template-view bg-white text-navyBrand">
+                    <!-- Clean Geometric Header -->
+                    <header class="sticky top-14 z-30 bg-white/95 backdrop-blur-md border-b border-navyBrand/10">
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10 py-3.5 flex items-center justify-between">
+                            <a href="#tpl3-hero" aria-label="PORTAL HOMES Home">${getPortalHomesLogo('md', false)}</a>
+                            <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.15em] font-bold text-slateMuted">
+                                <a href="#tpl3-pillars" class="hover:text-navyBrand transition-colors">Solutions</a>
+                                <a href="#tpl3-catalog" class="hover:text-navyBrand transition-colors">Property Catalog</a>
+                                <a href="#tpl3-ethos" class="hover:text-navyBrand transition-colors">About Us</a>
+                                <a href="#contact" class="hover:text-navyBrand transition-colors">Enquire</a>
+                            </nav>
+                            <div class="flex items-center gap-3">
+                                <a href="#tpl3-catalog" class="hidden sm:inline-flex px-5 py-2.5 rounded-full bg-amberBrand text-white text-xs uppercase tracking-[0.15em] font-bold hover:bg-amberHover transition-colors">
+                                    Browse Catalog
+                                </a>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- Centered Geometric Typographic Hero -->
+                    <section id="tpl3-hero" class="relative py-16 sm:py-24 bg-alabaster border-b border-navyBrand/10 overflow-hidden">
+                        <!-- Subtle Geometric Accent Grid -->
+                        <div class="max-w-7xl mx-auto px-6 sm:px-10 text-center">
+                            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-navyBrand/15 shadow-sm mb-6">
+                                <span class="w-2 h-2 rounded-full bg-amberBrand"></span>
+                                <span class="text-[11px] uppercase tracking-[0.2em] font-bold text-navyBrand">Real Estate &bull; uPVC &amp; Aluminium &bull; Interiors</span>
+                            </div>
+
+                            <h1 class="font-sans text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-navyBrand max-w-4xl mx-auto leading-[1.08] mb-6">
+                                Open to Better Living.
+                            </h1>
+
+                            <p class="text-slateMuted text-base sm:text-lg max-w-2xl mx-auto leading-relaxed mb-10">
+                                Discover a world of premium spaces and elegant solutions with PORTAL HOMES — combining trusted real estate services, precision uPVC &amp; aluminium windows and doors, and stylish interiors.
+                            </p>
+
+                            <div class="flex flex-wrap items-center justify-center gap-4 mb-14">
+                                <a href="#tpl3-catalog" class="px-8 py-4 rounded-full bg-navyBrand text-white text-xs uppercase tracking-[0.18em] font-bold hover:bg-amberBrand transition-colors shadow-md">
+                                    Explore Property Showcase
+                                </a>
+                                <a href="#contact" class="px-8 py-4 rounded-full bg-white border border-navyBrand/20 text-navyBrand text-xs uppercase tracking-[0.18em] font-bold hover:border-navyBrand transition-colors">
+                                    Request Callback
+                                </a>
+                            </div>
+
+                            <!-- Wide Architectural Panorama Banner -->
+                            <div class="relative aspect-[16/7] max-h-[460px] w-full rounded-3xl overflow-hidden shadow-xl border border-navyBrand/10">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=85"
+                                    onerror="this.src='https://placehold.co/1800x700/042352/FFFFFF?text=PORTAL+HOMES+Catalog'"
+                                    alt="Modern architectural residence with expansive glass sliding doors"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div class="absolute inset-0 bg-gradient-to-t from-navyBrand/75 via-transparent to-transparent flex items-end p-6 sm:p-10 text-left">
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between w-full gap-4">
+                                        <div>
+                                            <span class="text-[10px] uppercase tracking-[0.2em] text-amberBrand font-bold">PORTAL HOMES</span>
+                                            <p class="text-white text-lg sm:text-2xl font-semibold">Quality, elegance and better spaces for a better lifestyle.</p>
+                                        </div>
+                                        <span class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15 backdrop-blur-md text-white text-xs font-semibold border border-white/25">
+                                            6 Signature Properties Available
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Side-by-Side Solutions Catalog Strip -->
+                    <section id="tpl3-pillars" class="py-20 max-w-7xl mx-auto px-6 sm:px-10 border-b border-navyBrand/10 scroll-mt-24">
+                        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-amberBrand font-bold mb-2">What We Deliver</p>
+                                <h2 class="font-sans text-3xl sm:text-4xl font-bold text-navyBrand tracking-tight">Complete Living Solutions</h2>
+                            </div>
+                            <p class="text-slateMuted text-sm max-w-md">End-to-end expertise across property acquisition, architectural fenestration, and interior design.</p>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <!-- Card 1 -->
+                            <div class="p-7 rounded-2xl bg-alabaster border border-navyBrand/10 hover:border-amberBrand transition-colors flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-5">
+                                        <span class="w-11 h-11 rounded-xl bg-navyBrand text-white flex items-center justify-center">
+                                            <i data-lucide="building-2" class="w-5 h-5"></i>
+                                        </span>
+                                        <span class="text-xs font-bold text-amberBrand">01</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-navyBrand mb-2.5">Trusted Real Estate Services</h3>
+                                    <p class="text-slateMuted text-sm leading-relaxed mb-6">
+                                        Handpicked luxury villas, modern apartments, and architectural homes with complete advisory support.
+                                    </p>
+                                </div>
+                                <a href="#tpl3-catalog" class="text-xs uppercase tracking-[0.15em] font-bold text-navyBrand hover:text-amberBrand transition-colors inline-flex items-center gap-1.5">
+                                    <span>Browse Listings</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </a>
+                            </div>
+
+                            <!-- Card 2 -->
+                            <div class="p-7 rounded-2xl bg-alabaster border border-navyBrand/10 hover:border-amberBrand transition-colors flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-5">
+                                        <span class="w-11 h-11 rounded-xl bg-navyBrand text-white flex items-center justify-center">
+                                            <i data-lucide="app-window" class="w-5 h-5"></i>
+                                        </span>
+                                        <span class="text-xs font-bold text-amberBrand">02</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-navyBrand mb-2.5">Premium uPVC &amp; Aluminium Windows &amp; Doors</h3>
+                                    <p class="text-slateMuted text-sm leading-relaxed mb-6">
+                                        High-performance acoustic &amp; thermal uPVC and slimline aluminium door/window systems built to last.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="selectSolutionInquiry('Premium uPVC & Aluminium Windows & Doors')" class="text-xs uppercase tracking-[0.15em] font-bold text-navyBrand hover:text-amberBrand transition-colors inline-flex items-center gap-1.5">
+                                    <span>Get Fenestration Quote</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <!-- Card 3 -->
+                            <div class="p-7 rounded-2xl bg-alabaster border border-navyBrand/10 hover:border-amberBrand transition-colors flex flex-col justify-between">
+                                <div>
+                                    <div class="flex items-center justify-between mb-5">
+                                        <span class="w-11 h-11 rounded-xl bg-navyBrand text-white flex items-center justify-center">
+                                            <i data-lucide="sofa" class="w-5 h-5"></i>
+                                        </span>
+                                        <span class="text-xs font-bold text-amberBrand">03</span>
+                                    </div>
+                                    <h3 class="text-xl font-bold text-navyBrand mb-2.5">Stylish Interior Solutions</h3>
+                                    <p class="text-slateMuted text-sm leading-relaxed mb-6">
+                                        Contemporary modular interiors, custom storage, and curated finishes tailored to your lifestyle.
+                                    </p>
+                                </div>
+                                <button type="button" onclick="selectSolutionInquiry('Stylish Interior Solutions')" class="text-xs uppercase tracking-[0.15em] font-bold text-navyBrand hover:text-amberBrand transition-colors inline-flex items-center gap-1.5">
+                                    <span>Start Interior Plan</span>
+                                    <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Interactive Property Catalog Explorer -->
+                    <section id="tpl3-catalog" class="py-20 max-w-7xl mx-auto px-6 sm:px-10 scroll-mt-24">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+                            <div>
+                                <p class="text-xs uppercase tracking-[0.2em] text-amberBrand font-bold mb-1">Property Showcase</p>
+                                <h2 class="font-sans text-3xl sm:text-4xl font-bold text-navyBrand tracking-tight">Explore Featured Spaces</h2>
+                            </div>
+                            <div class="flex flex-wrap gap-2">
+                                ${categories.map(cat => `
+                                    <button type="button" onclick="setCategory('${cat}')"
+                                        class="px-4 py-2 rounded-xl text-xs uppercase tracking-[0.12em] font-bold transition-all ${currentCategory === cat ? 'bg-navyBrand text-white shadow-sm' : 'bg-alabaster text-slateMuted border border-navyBrand/10 hover:text-navyBrand'}">
+                                        ${cat}
+                                    </button>
+                                `).join('')}
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                            ${filteredProps.map(prop => `
+                                <article class="group bg-white rounded-2xl overflow-hidden border border-navyBrand/12 hover:border-amberBrand shadow-sm hover:shadow-lg transition-all flex flex-col">
+                                    <div class="relative aspect-[16/10] overflow-hidden bg-alabaster cursor-pointer" onclick="openPropertyModal(${prop.id})">
+                                        <img src="${prop.gallery[0]}"
+                                             onerror="this.src='https://placehold.co/800x500/F8F9FB/042352?text=${encodeURIComponent(prop.title)}'"
+                                             alt="${prop.title}"
+                                             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                                        <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-navyBrand text-white text-[10px] uppercase tracking-[0.14em] font-bold">
+                                            ${prop.status}
+                                        </span>
+                                        <span class="absolute top-3 right-3 px-3 py-1 rounded-lg bg-white/95 text-navyBrand text-[10px] uppercase tracking-[0.14em] font-bold">
+                                            ${prop.category}
+                                        </span>
+                                    </div>
+                                    <div class="p-6 flex-1 flex flex-col justify-between">
+                                        <div>
+                                            <p class="text-[11px] uppercase tracking-[0.14em] text-amberBrand font-bold mb-1">${prop.location}</p>
+                                            <h3 class="text-xl font-bold text-navyBrand mb-2 cursor-pointer hover:text-amberBrand transition-colors" onclick="openPropertyModal(${prop.id})">
+                                                ${prop.title}
+                                            </h3>
+                                            <p class="text-base font-bold text-navyBrand/90 mb-4">${prop.price}</p>
+                                        </div>
+                                        <div>
+                                            <div class="grid grid-cols-3 gap-2 text-[11px] font-semibold text-slateMuted bg-alabaster p-3 rounded-xl mb-4 text-center">
+                                                <span>${prop.beds}</span>
+                                                <span class="border-x border-navyBrand/10">${prop.baths}</span>
+                                                <span>${prop.sqft}</span>
+                                            </div>
+                                            <button type="button" onclick="openPropertyModal(${prop.id})"
+                                                class="w-full py-3 rounded-xl bg-navyBrand text-white hover:bg-amberBrand text-xs uppercase tracking-[0.15em] font-bold transition-colors flex items-center justify-center gap-2">
+                                                <span>View Details &amp; Gallery</span>
+                                                <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </article>
+                            `).join('')}
+                        </div>
+                    </section>
+
+                    <!-- Clean Geometric Brand Ethos & Contact Section -->
+                    <footer id="contact" class="bg-alabaster border-t border-navyBrand/10 pt-20 pb-12 scroll-mt-20">
+                        <div id="tpl3-ethos" class="max-w-7xl mx-auto px-6 sm:px-10">
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-navyBrand/10">
+                                <div class="lg:col-span-5 space-y-6">
+                                    ${getPortalHomesLogo('md', false)}
+                                    <p class="text-2xl font-bold text-navyBrand leading-snug">
+                                        We believe in quality, elegance and building better spaces for a better lifestyle.
+                                    </p>
+                                    <p class="text-slateMuted text-sm leading-relaxed">
+                                        Thank you for choosing PORTAL HOMES. We’re delighted to be part of your journey! Connect with us on Instagram and Facebook for the latest showcases.
+                                    </p>
+                                    ${getSocialLinksHTML(false)}
+                                </div>
+                                <div class="lg:col-span-7 bg-white p-8 rounded-3xl border border-navyBrand/10 shadow-sm">
+                                    <h3 class="text-2xl font-bold text-navyBrand mb-1.5">Send Us an Enquiry</h3>
+                                    <p class="text-slateMuted text-sm mb-6">Let us know how PORTAL HOMES can assist with your property, doors &amp; windows, or interiors.</p>
+                                    ${getEnquiryFormHTML('light')}
+                                </div>
+                            </div>
+                            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slateMuted">
+                                <p class="font-bold text-navyBrand">PORTAL HOMES – Open to Better Living.</p>
+                                <p>&copy; 2026 PORTAL HOMES. All rights reserved.</p>
+                            </div>
+                        </div>
+                    </footer>
+                </div>
+            `;
+        }
+
+        /**
+         * Renders the currently active template layout and refreshes Lucide icons.
+         */
+        function renderActiveTemplate() {
+            const filteredProps = currentCategory === 'All Spaces'
+                ? properties
+                : properties.filter(p => p.category === currentCategory);
+
+            if (currentTemplate === 1) {
+                templateRoot.innerHTML = renderTemplate1(filteredProps);
+            } else if (currentTemplate === 2) {
+                templateRoot.innerHTML = renderTemplate2(filteredProps);
+            } else {
+                templateRoot.innerHTML = renderTemplate3(filteredProps);
+            }
+
+            // Update floating top switcher button states
+            document.querySelectorAll('.tpl-btn').forEach(btn => {
+                const tplNum = Number(btn.getAttribute('data-template-btn'));
+                if (tplNum === currentTemplate) {
+                    btn.classList.remove('bg-white/10', 'text-white/80', 'hover:bg-white/20');
+                    btn.classList.add('bg-amberBrand', 'text-white', 'shadow-sm');
+                } else {
+                    btn.classList.remove('bg-amberBrand', 'text-white', 'shadow-sm');
+                    btn.classList.add('bg-white/10', 'text-white/80', 'hover:bg-white/20');
+                }
+            });
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        /**
+         * Switches live between Template 1, Template 2, and Template 3 smoothly.
+         */
+        function switchTemplate(templateNumber) {
+            if (currentTemplate === templateNumber) return;
+            currentTemplate = templateNumber;
+            renderActiveTemplate();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        /**
+         * Filters properties within the active template without resetting scroll position.
+         */
+        function setCategory(category) {
+            currentCategory = category;
+            renderActiveTemplate();
+        }
+
+        /**
+         * Opens the Property Details Modal with multi-image gallery & specs.
+         */
+        function openPropertyModal(propertyId) {
+            const property = properties.find(p => p.id === propertyId);
+            if (!property) return;
+
+            activeProperty = property;
+
+            document.getElementById('modal-status-badge').textContent = property.status;
+            document.getElementById('modal-category-badge').textContent = property.category;
+            document.getElementById('modal-location').textContent = property.location;
+            document.getElementById('modal-title').textContent = property.title;
+            document.getElementById('modal-price').textContent = property.price;
+            document.getElementById('modal-beds').textContent = property.beds;
+            document.getElementById('modal-baths').textContent = property.baths;
+            document.getElementById('modal-sqft').textContent = property.sqft;
+            document.getElementById('modal-description').textContent = property.description;
+
+            const highlightsEl = document.getElementById('modal-highlights');
+            highlightsEl.innerHTML = property.highlights.map(tag => `
+                <span class="px-3.5 py-1.5 rounded-full bg-warmStone text-navyBrand text-xs font-semibold border border-navyBrand/10">
+                    ${tag}
+                </span>
+            `).join('');
+
+            const mainImg = document.getElementById('modal-main-img');
+            mainImg.src = property.gallery[0];
+            mainImg.onerror = () => {
+                mainImg.src = `https://placehold.co/1200x675/042352/FFFFFF?text=${encodeURIComponent(property.title)}`;
+            };
+
+            const thumbnailsContainer = document.getElementById('modal-thumbnails');
+            thumbnailsContainer.innerHTML = property.gallery.map((imgUrl, idx) => `
+                <button 
+                    type="button"
+                    onclick="switchModalImage('${imgUrl}', this)"
+                    class="thumb-btn relative aspect-[16/10] rounded-xl overflow-hidden border-2 transition-all ${idx === 0 ? 'border-amberBrand opacity-100' : 'border-transparent opacity-65 hover:opacity-100'}"
+                >
+                    <img 
+                        src="${imgUrl}" 
+                        onerror="this.src='https://placehold.co/400x250/F4EFE6/042352?text=View+${idx + 1}'"
+                        alt="${property.title} view ${idx + 1}" 
+                        class="w-full h-full object-cover"
+                    />
+                </button>
+            `).join('');
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+        }
+
+        function switchModalImage(url, clickedBtn) {
+            const mainImg = document.getElementById('modal-main-img');
+            mainImg.src = url;
+
+            document.querySelectorAll('.thumb-btn').forEach(btn => {
+                btn.classList.remove('border-amberBrand', 'opacity-100');
+                btn.classList.add('border-transparent', 'opacity-65');
+            });
+
+            clickedBtn.classList.remove('border-transparent', 'opacity-65');
+            clickedBtn.classList.add('border-amberBrand', 'opacity-100');
+        }
+
+        function closePropertyModal() {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        /**
+         * Pre-fills the enquiry form for a specific solution and scrolls smoothly to contact.
+         */
+        function selectSolutionInquiry(interestValue) {
+            const selectEl = document.getElementById('inq-interest');
+            const messageEl = document.getElementById('inq-message');
+            const contactSection = document.getElementById('contact');
+
+            if (selectEl) selectEl.value = interestValue;
+            if (messageEl) messageEl.value = `Hello PORTAL HOMES, I would like to enquire about ${interestValue}.`;
+            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        /**
+         * Handles enquiry form submission with instant confirmation feedback.
+         */
+        function handleEnquirySubmit(e) {
+            e.preventDefault();
+            const nameInput = document.getElementById('inq-name');
+            const interestInput = document.getElementById('inq-interest');
+            const feedbackEl = document.getElementById('form-feedback');
+            const formEl = document.getElementById('portal-inquiry-form');
+
+            if (!nameInput || !feedbackEl || !formEl) return;
+
+            const name = nameInput.value.trim();
+            const interest = interestInput ? interestInput.value : 'PORTAL HOMES';
+
+            feedbackEl.textContent = `Thank you, ${name}. Your enquiry regarding ${interest} has been received — our team will reach out shortly.`;
+            feedbackEl.classList.remove('hidden');
+            formEl.reset();
+
+            setTimeout(() => {
+                feedbackEl.classList.add('hidden');
+            }, 7000);
+        }
+
+        // Modal Event Listeners
+        closeModalBtn.addEventListener('click', closePropertyModal);
+        modalSecondaryClose.addEventListener('click', closePropertyModal);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) closePropertyModal();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closePropertyModal();
+            }
+        });
+
+        modalInquireBtn.addEventListener('click', () => {
+            if (activeProperty) {
+                const selectEl = document.getElementById('inq-interest');
+                const messageEl = document.getElementById('inq-message');
+                if (selectEl) selectEl.value = 'Trusted Real Estate Services';
+                if (messageEl) {
+                    messageEl.value = `Hello PORTAL HOMES, I am interested in learning more about "${activeProperty.title}" (${activeProperty.location} — ${activeProperty.price}).`;
+                }
+            }
+            closePropertyModal();
+            const contactSection = document.getElementById('contact');
+            if (contactSection) contactSection.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        // Boot initial template on load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderActiveTemplate();
+        });
+    </script>
+</body>
+</html>
